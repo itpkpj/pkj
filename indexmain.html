@@ -21,9 +21,11 @@
   --radius:18px; --radius-sm:12px;
   --ease:.28s cubic-bezier(.4,0,.2,1);
   --gold:#d9b45c; --gold-hi:#f7e2a8; --gold-lo:#8c6b28;
-  --bsr-h:#5b9dff; --bsr-d:rgba(91,157,255,.16); --bsr-b:rgba(91,157,255,.38);
-  --bmr-h:#c084fc; --bmr-d:rgba(192,132,252,.16); --bmr-b:rgba(192,132,252,.38);
-  --bbr-h:#34d399; --bbr-d:rgba(52,211,153,.16); --bbr-b:rgba(52,211,153,.38);
+  /* Tema kumpulan bantuan — diambil dari banner rasmi:
+     BSR ungu/magenta · BMR biru · BBR merah */
+  --bsr-h:#e85bc4; --bsr-d:rgba(232,91,196,.16); --bsr-b:rgba(232,91,196,.38);
+  --bmr-h:#6b86ff; --bmr-d:rgba(107,134,255,.16); --bmr-b:rgba(107,134,255,.38);
+  --bbr-h:#ff5c86; --bbr-d:rgba(255,92,134,.16); --bbr-b:rgba(255,92,134,.38);
   --green:#5ce8a4; --red:#ff7a7a; --yellow:#f59e0b;
   --sheet-h:var(--gold); --sheet-d:rgba(217,180,92,.16); --sheet-b:rgba(217,180,92,.38);
 }
@@ -49,6 +51,10 @@
 }
 [data-theme="light"]{
   --gold:#9a7420; --gold-hi:#5f4610; --gold-lo:#c9a04a;
+  /* Versi gelap bagi tema bantuan — kontras di atas latar cerah */
+  --bsr-h:#a1066f; --bsr-d:rgba(161,6,111,.12); --bsr-b:rgba(161,6,111,.34);
+  --bmr-h:#1430b5; --bmr-d:rgba(20,48,181,.12); --bmr-b:rgba(20,48,181,.34);
+  --bbr-h:#b00340; --bbr-d:rgba(176,3,64,.12); --bbr-b:rgba(176,3,64,.34);
 }
 [data-sheet="BSR"]{--sheet-h:var(--bsr-h);--sheet-d:var(--bsr-d);--sheet-b:var(--bsr-b);}
 [data-sheet="BMR"]{--sheet-h:var(--bmr-h);--sheet-d:var(--bmr-d);--sheet-b:var(--bmr-b);}
@@ -304,7 +310,12 @@ input.done{border-color:var(--green);box-shadow:0 0 0 4px rgba(92,232,164,.13);}
 
 .sheet-group{margin-bottom:16px;border-radius:18px;overflow:hidden;border:1px solid var(--border);}
 .sheet-group-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;
-  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap;}
+  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap;
+  position:relative;overflow:hidden;}
+/* Jalur serong halus — motif yang sama seperti banner tema */
+.sheet-group-header::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,currentColor 0 1px,transparent 1px 9px);opacity:.14;}
+.sheet-group-header > *{position:relative;z-index:1;}
 .sheet-group.BSR .sheet-group-header{background:var(--bsr-d);color:var(--bsr-h);border-bottom:1px solid var(--bsr-b);}
 .sheet-group.BMR .sheet-group-header{background:var(--bmr-d);color:var(--bmr-h);border-bottom:1px solid var(--bmr-b);}
 .sheet-group.BBR .sheet-group-header{background:var(--bbr-d);color:var(--bbr-h);border-bottom:1px solid var(--bbr-b);}
@@ -1642,7 +1653,7 @@ async function simpanRekodGambar() {
   g.fillStyle = '#d9b45c'; g.font = '700 14px Arial, sans-serif';
   g.fillText(t.keyKaunter.toUpperCase() + ' · ' + t.keyBantuan.toUpperCase(), PAD, 192);
 
-  const warna = { BSR: '#5b9dff', BMR: '#c084fc', BBR: '#34d399' };
+  const warna = { BSR: '#e85bc4', BMR: '#6b86ff', BBR: '#ff5c86' };
   d.matches.forEach((m, i) => {
     const y = KEPALA + i * (TINGGI_KAD + 12);
     g.fillStyle = 'rgba(255,255,255,.05)';
