@@ -3,6 +3,7 @@
 وَإِلَٰهُكُمۡ إِلَٰهٞ وَٰحِدٞۖ لَّآ إِلَٰهَ إِلَّا هُوَ ٱلرَّحْمَٰنُ ٱلرَّحِيمُ. اللَّهُمَّ صَلَّ عَلَى سَيْدِنَا مُحَمَّدِ الْفَاتِحِ لِمَا أَعْلِقَ وَالْخَاتِمِ لِمَا سَبَقَ نَاصِرِ الْحَقِّ بِالْحَقِّ وَالْهَادِي إِلَى صِرَاطِكَ الْمُسْتَقِيمِ وَعَلَى آلِهِ حَق َّ قَدْرِهِ وَمِقْدَارِهِ الْعَظِيمِ        
 --->
 
+
 <!DOCTYPE html>
 <html lang="ms" data-theme="dark" data-lang="ms">
 <head>
@@ -23,9 +24,9 @@
   --gold:#d9b45c; --gold-hi:#f7e2a8; --gold-lo:#8c6b28;
   /* Tema kumpulan bantuan — diambil dari banner rasmi:
      BSR ungu/magenta · BMR biru · BBR merah */
-  --bsr-h:#e85bc4; --bsr-d:rgba(232,91,196,.16); --bsr-b:rgba(232,91,196,.38);
-  --bmr-h:#6b86ff; --bmr-d:rgba(107,134,255,.16); --bmr-b:rgba(107,134,255,.38);
-  --bbr-h:#ff5c86; --bbr-d:rgba(255,92,134,.16); --bbr-b:rgba(255,92,134,.38);
+  --bsr-h:#e03bb4; --bsr-d:rgba(224,59,180,.26); --bsr-b:rgba(224,59,180,.58);
+  --bmr-h:#5a79ff; --bmr-d:rgba(90,121,255,.26);  --bmr-b:rgba(90,121,255,.58);
+  --bbr-h:#f52259; --bbr-d:rgba(245,34,89,.26);   --bbr-b:rgba(245,34,89,.58);
   --green:#5ce8a4; --red:#ff7a7a; --yellow:#f59e0b;
   --sheet-h:var(--gold); --sheet-d:rgba(217,180,92,.16); --sheet-b:rgba(217,180,92,.38);
 }
@@ -52,9 +53,9 @@
 [data-theme="light"]{
   --gold:#9a7420; --gold-hi:#5f4610; --gold-lo:#c9a04a;
   /* Versi gelap bagi tema bantuan — kontras di atas latar cerah */
-  --bsr-h:#a1066f; --bsr-d:rgba(161,6,111,.12); --bsr-b:rgba(161,6,111,.34);
-  --bmr-h:#1430b5; --bmr-d:rgba(20,48,181,.12); --bmr-b:rgba(20,48,181,.34);
-  --bbr-h:#b00340; --bbr-d:rgba(176,3,64,.12); --bbr-b:rgba(176,3,64,.34);
+  --bsr-h:#8a0560; --bsr-d:rgba(138,5,96,.18);  --bsr-b:rgba(138,5,96,.48);
+  --bmr-h:#0f2199; --bmr-d:rgba(15,33,153,.18);  --bmr-b:rgba(15,33,153,.48);
+  --bbr-h:#96022f; --bbr-d:rgba(150,2,47,.18);   --bbr-b:rgba(150,2,47,.48);
 }
 [data-sheet="BSR"]{--sheet-h:var(--bsr-h);--sheet-d:var(--bsr-d);--sheet-b:var(--bsr-b);}
 [data-sheet="BMR"]{--sheet-h:var(--bmr-h);--sheet-d:var(--bmr-d);--sheet-b:var(--bmr-b);}
@@ -314,7 +315,7 @@ input.done{border-color:var(--green);box-shadow:0 0 0 4px rgba(92,232,164,.13);}
   position:relative;overflow:hidden;}
 /* Jalur serong halus — motif yang sama seperti banner tema */
 .sheet-group-header::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(135deg,currentColor 0 1px,transparent 1px 9px);opacity:.14;}
+  background:repeating-linear-gradient(135deg,currentColor 0 1.5px,transparent 1.5px 9px);opacity:.2;}
 .sheet-group-header > *{position:relative;z-index:1;}
 .sheet-group.BSR .sheet-group-header{background:var(--bsr-d);color:var(--bsr-h);border-bottom:1px solid var(--bsr-b);}
 .sheet-group.BMR .sheet-group-header{background:var(--bmr-d);color:var(--bmr-h);border-bottom:1px solid var(--bmr-b);}
@@ -1653,7 +1654,7 @@ async function simpanRekodGambar() {
   g.fillStyle = '#d9b45c'; g.font = '700 14px Arial, sans-serif';
   g.fillText(t.keyKaunter.toUpperCase() + ' · ' + t.keyBantuan.toUpperCase(), PAD, 192);
 
-  const warna = { BSR: '#e85bc4', BMR: '#6b86ff', BBR: '#ff5c86' };
+  const warna = { BSR: '#e03bb4', BMR: '#5a79ff', BBR: '#f52259' };
   d.matches.forEach((m, i) => {
     const y = KEPALA + i * (TINGGI_KAD + 12);
     g.fillStyle = 'rgba(255,255,255,.05)';
